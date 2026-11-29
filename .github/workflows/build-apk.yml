@@ -27,11 +27,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Unzip app.zip
+      - name: Unzip App Package
         run: |
-          ZIP_FILE=$(find . -maxdepth 3 -name "app.zip" | head -n 1)
+          ZIP_FILE=$(find . -maxdepth 3 -name "*.zip" | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
-            echo "ERROR: app.zip not found in repository!"
+            echo "ERROR: No .zip file found in repository!"
             exit 1
           fi
           echo "Found $ZIP_FILE"
